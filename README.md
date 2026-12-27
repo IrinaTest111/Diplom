@@ -1,4 +1,34 @@
 # Приложение «Мобильный хоспис»
+
+## Автотесты
+
+### Окружение
+- Эмулятор: Pixel 6a (`Pixel_6a_API_36`), Android 16 (API 36)
+- JDK 17
+- Gradle 8.13 (Wrapper проекта)
+- Espresso + Page Object + Allure
+
+### Тестовые данные
+- Логин: `login2`
+- Пароль: `password2`
+
+### Структура автотестов
+- `app/src/androidTest/java/ru/edu/qamid/tests/` — тестовые классы (`AuthorizationTest`, `MainTest`, `NewsTest`, `QuotesTest`)
+- `app/src/androidTest/java/ru/edu/qamid/pages/` — Page Object-классы (`AuthorizationPage`, `MainPage`, `NewsPage`, `QuotesPage`)
+- `app/src/androidTest/java/ru/edu/qamid/BaseTest.java` — базовый класс
+- `app/src/androidTest/java/ru/edu/qamid/HiltTestRunner.java` — тестовый раннер для Hilt
+
+### Запуск тестов
+**Через Android Studio:**
+1. Запустить эмулятор `Pixel_6a_API_36`.
+2. Открыть нужный тестовый класс (например, `NewsTest`).
+3. Правый клик по классу → **Run**.
+
+**Через терминал:**
+```bash
+./gradlew connectedDebugAndroidTest
+
+
 ## Правила именования в проекте (*для разработчиков*):
 
 Имена пакетов всегда в нижнем регистре и без подчеркивания. Использование многословных имен обычно не рекомендуется, но если действительно нужно использовать несколько слов, можно просто объединить их вместе или использовать camelCase.
